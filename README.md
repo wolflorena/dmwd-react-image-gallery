@@ -7,8 +7,9 @@ A responsive image gallery built with **React 18**, **Vite**, and **CSS3** anima
 - Responsive CSS Grid layout (auto-adjusts columns by screen size)
 - Category-based image filtering (All, Nature, Architecture, People)
 - CSS3 transitions and keyframe animations (hover effects, fade-in on load)
-- Lightbox modal with keyboard navigation (Arrow keys, Escape)
+- Lightbox modal rendered via React Portal with keyboard navigation (Arrow keys, Escape)
 - Lazy loading images via the Intersection Observer API
+- Accessible controls with ARIA attributes (aria-label, aria-pressed, role)
 
 ## Tech Stack
 

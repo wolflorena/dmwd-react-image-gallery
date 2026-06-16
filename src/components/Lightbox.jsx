@@ -1,4 +1,5 @@
 import { useEffect, useCallback } from "react";
+import { createPortal } from "react-dom";
 import "./Lightbox.css";
 
 const Lightbox = ({ image, images, onClose, onNavigate }) => {
@@ -17,17 +18,19 @@ const Lightbox = ({ image, images, onClose, onNavigate }) => {
 
   useEffect(() => {
     document.addEventListener("keydown", handleKeyDown);
-    document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "auto";
     };
   }, [handleKeyDown]);
 
-  return (
+  return createPortal(
     <div className="lightbox-overlay" onClick={onClose}>
       <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
-        <button className="lightbox-close" onClick={onClose}>
+        <button
+          className="lightbox-close"
+          onClick={onClose}
+          aria-label="Close lightbox"
+        >
           &times;
         </button>
 
@@ -35,6 +38,7 @@ const Lightbox = ({ image, images, onClose, onNavigate }) => {
           <button
             className="lightbox-nav lightbox-prev"
             onClick={() => onNavigate(images[currentIndex - 1])}
+            aria-label="Previous image"
           >
             &#8249;
           </button>
@@ -53,12 +57,14 @@ const Lightbox = ({ image, images, onClose, onNavigate }) => {
           <button
             className="lightbox-nav lightbox-next"
             onClick={() => onNavigate(images[currentIndex + 1])}
+            aria-label="Next image"
           >
             &#8250;
           </button>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 };
 
